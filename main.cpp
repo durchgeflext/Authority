@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <chrono>
 #include <ctime>
 #include <fstream>
 #include <iostream>
@@ -68,7 +69,8 @@ int main(int argc, char** argv) {
             }
         }
 
-        std::mt19937 rng(std::hash<uint32_t>{}(time(nullptr)));
+        std::mt19937 rng(std::hash<uint32_t>{}(
+            duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count()));
         uint32_t r = rng();
         auto selected = static_cast<uint32_t>((static_cast<uint64_t>(r) * input.size()) >> 32);
 
